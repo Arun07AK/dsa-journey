@@ -97,7 +97,7 @@
 
   /* panels */
   .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:start}
-  @media(max-width:1050px){.grid{grid-template-columns:1fr}}
+  @media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}}
   .panel{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:11px 13px;margin-bottom:12px}
   .panel h3{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);font-weight:700}
   .panel h3 .hint{float:right;text-transform:none;letter-spacing:0;font-weight:400;color:var(--dim);font-size:11px}
@@ -851,7 +851,12 @@ class Stepper{
       this.r.code.querySelectorAll('.ln').forEach(el=>
         el.classList.toggle('hl', +el.dataset.line===e.line));
       const hl=this.r.code.querySelector('.ln.hl');
-      if(hl) hl.scrollIntoView({block:'nearest'});
+      if(hl){
+        // move the code box only — scrollIntoView() drags the whole page along with it
+        const box=this.r.code, b=box.getBoundingClientRect(), l=hl.getBoundingClientRect();
+        if(l.top<b.top) box.scrollTop+=l.top-b.top;
+        else if(l.bottom>b.bottom) box.scrollTop+=l.bottom-b.bottom;
+      }
     }
     if(this.r.graph) this.renderGraph(e);
     if(this.r.fitems) this.renderFrontier(e);
