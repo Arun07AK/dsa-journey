@@ -80,7 +80,7 @@
 
   /* layout grid */
   .grid{display:grid;grid-template-columns:minmax(300px,0.95fr) minmax(0,1.5fr) minmax(260px,0.9fr);gap:12px}
-  @media(max-width:1050px){.grid{grid-template-columns:1fr}}
+  @media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}}
   .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;min-height:60px}
   .panel h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim)}
 
@@ -241,7 +241,7 @@
 
   /* dual (recursion x iteration) */
   .dual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:1050px){.dual{grid-template-columns:1fr}}
+  @media(max-width:1050px){.dual{grid-template-columns:minmax(0,1fr)}}
   .dual .panel h3 .badge{font-size:10px;padding:1px 6px;border-radius:5px;margin-left:6px;background:var(--panel3);color:var(--dim)}
   .equiv{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:13.5px;color:#cdd6e0}
   .hidden-block{display:none}
