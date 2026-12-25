@@ -588,7 +588,12 @@ class Stepper{
       el.classList.toggle('hl', +el.dataset.line===e.line);
     });
     const hl = this.r.code.querySelector('.ln.hl');
-    if(hl) hl.scrollIntoView({block:'nearest'});
+    if(hl){
+      // move the code box only — scrollIntoView() drags the whole page along with it
+      const box=this.r.code, b=box.getBoundingClientRect(), l=hl.getBoundingClientRect();
+      if(l.top<b.top) box.scrollTop+=l.top-b.top;
+      else if(l.bottom>b.bottom) box.scrollTop+=l.bottom-b.bottom;
+    }
     this.updateTree(e);
     if(this.r.board) renderBoard(this.r.board, e);
     if(this.r.str) renderStr(this.r.str, e);
